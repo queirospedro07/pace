@@ -1,0 +1,26 @@
+<ion-content class="pace-page">
+  @if (project$ | async; as project) {
+    <header class="pace-header">
+      <a class="pace-back" routerLink="/home">← Projetos</a>
+      <h1>{{ project.name }}</h1>
+      <p>{{ project.category }}</p>
+    </header>
+
+    <main class="pace-main">
+      <h2>Tarefas</h2>
+      <ul class="pace-list">
+        @for (task of project.tasks; track task.title) {
+          <li class="pace-card">
+            <strong>{{ task.title }}</strong>
+            <span class="pace-label">{{ task.done ? 'Concluída' : 'Pendente' }}</span>
+          </li>
+        }
+      </ul>
+    </main>
+  } @else {
+    <header class="pace-header">
+      <a class="pace-back" routerLink="/home">← Projetos</a>
+      <h1>Projeto indisponível</h1>
+    </header>
+  }
+</ion-content>

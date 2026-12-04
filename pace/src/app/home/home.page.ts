@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { projects } from '../example-projects';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +8,5 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
-
-  constructor() {}
-
+  readonly projects = projects;
 }

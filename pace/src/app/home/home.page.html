@@ -1,20 +1,25 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Pace
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="pace-page">
+  <header class="pace-header">
+    <img src="assets/pace.svg" alt="" width="44" height="44">
+    <h1>Pace</h1>
+    <p>Gestão de tarefas e projetos</p>
+  </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Pace</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Pace</strong>
-    <p>Start with the pc version <a target="_blank" rel="noopener noreferrer" href="https://paceapp.space">Pace App</a></p>
-  </div>
+  <main class="pace-main">
+    <div class="section-heading">
+      <h2>Projetos</h2>
+      <a routerLink="/categorias">Categorias</a>
+    </div>
+    <ul class="pace-list">
+      @for (project of projects; track project.id) {
+        <li>
+          <a class="pace-card project-link" [routerLink]="['/projetos', project.id]">
+            <span class="pace-label">{{ project.category }}</span>
+            <strong>{{ project.name }}</strong>
+            <span class="project-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </main>
 </ion-content>

@@ -7,6 +7,14 @@ const routes: Routes = [
     loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
   },
   {
+    path: 'projetos/:id',
+    loadComponent: () => import('./project/project.page').then(m => m.ProjectPage)
+  },
+  {
+    path: 'categorias',
+    loadComponent: () => import('./categories/categories.page').then(m => m.CategoriesPage)
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full'

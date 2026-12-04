@@ -1,0 +1,19 @@
+<ion-content class="pace-page">
+  <header class="pace-header">
+    <a class="pace-back" routerLink="/home">← Projetos</a>
+    <h1>Categorias</h1>
+  </header>
+
+  <main class="pace-main">
+    <ul class="pace-list">
+      @for (category of categories; track category.name) {
+        <li class="pace-card">
+          <h2>{{ category.name }}</h2>
+          @for (project of category.projects; track project.id) {
+            <a [routerLink]="['/projetos', project.id]">{{ project.name }}</a>
+          }
+        </li>
+      }
+    </ul>
+  </main>
+</ion-content>
