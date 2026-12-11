@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ dialogTitle(dialog) }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="pace-page">
+  <div class="dialog-body">
+    @switch (dialog.kind) {
+      @case ('task') {
+        <label>
+          Projeto
+          <select>
+            <option value="" disabled [selected]="!dialog.project">
+              {{ projects.length ? 'Selecionar projeto' : 'Não há projetos' }}
+            </option>
+            @for (project of projects; track project.id) {
+              <option [selected]="project.id === dialog.project?.id">{{ project.name }}</option>
+            }
+          </select>
+        </label>
+        <label>Título <input type="text" [value]="dialog.task?.title ?? ''"></label>
+        <label>Descrição <textarea rows="3" [value]="dialog.task?.description ?? ''"></textarea></label>
+        <label>Data limite <input type="date" [value]="dialog.task?.date ?? ''"></label>
+        <label>
+          Prioridade
+          <select>
+            @for (priority of priorities; track priority) {
+              <option [selected]="priority === (dialog.task?.priority ?? 'Média')">{{ priority }}</option>
+            }
+          </select>
+        </label>
+        <label class="inline-field"><input type="checkbox"> Lembrar um dia antes</label>
+        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'image' })">Adicionar imagem</button>
+        <button type="button" class="pace-button" (click)="close('save')">{{ dialog.task ? 'Guardar alterações' : 'Guardar tarefa' }}</button>
+        @if (dialog.project && dialog.task) {
+          <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'move', project: dialog.project, task: dialog.task })">Mover para outro projeto</button>
+          <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar tarefa?', name: dialog.task.title })">Eliminar tarefa</button>
+        }
+      }
+      @case ('project') {
+        <label>Nome do projeto <input type="text" [value]="dialog.project?.name ?? ''"></label>
+        <label>
+          Categoria
+          <select>
+            <option value="" disabled [selected]="!dialog.project?.category">
+              {{ categories.length ? 'Selecionar categoria' : 'Não há categorias' }}
+            </option>
+            @for (category of categories; track category.name) {
+              <option [selected]="category.name === dialog.project?.category">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="inline-field">Cor <input type="color" [value]="dialog.project?.color ?? '#38bdf8'"></label>
+        <button type="button" class="pace-button" (click)="close('save')">{{ dialog.project ? 'Guardar alterações' : 'Guardar projeto' }}</button>
+        @if (dialog.project) {
+          <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar projeto?', name: dialog.project.name })">Eliminar projeto</button>
+        }
+      }
+      @case ('category') {
+        <label>Nome da categoria <input type="text" [value]="dialog.category?.name ?? ''"></label>
+        <label>
+          Ícone
+          <select>
+            @for (icon of icons; track icon) {
+              <option [selected]="icon === (dialog.category?.icon ?? icons[0])">{{ icon }}</option>
+            }
+          </select>
+        </label>
+        <label class="inline-field">Cor <input type="color" [value]="dialog.category?.color ?? '#38bdf8'"></label>
+        <button type="button" class="pace-button" (click)="close('save')">{{ dialog.category ? 'Guardar alterações' : 'Guardar categoria' }}</button>
+        @if (dialog.category) {
+          <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar categoria?', name: dialog.category.name })">Eliminar categoria</button>
+        }
+      }
+      @case ('move') {
+        <p>{{ dialog.task.title }}</p>
+        <label>
+          Projeto de destino
+          <select>
+            @for (project of projects; track project.id) {
+              @if (project.id !== dialog.project.id) {
+                <option>{{ project.name }}</option>
+              }
+            }
+          </select>
+        </label>
+        <button type="button" class="pace-button" (click)="close('save')">Mover tarefa</button>
+      }
+      @case ('date') {
+        <p>{{ dialog.task.title }}</p>
+        <label>Nova data <input type="date" [value]="dialog.task.date"></label>
+        <button type="button" class="pace-button" (click)="close('save')">Guardar data</button>
+        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'task', project: dialog.project, task: dialog.task })">Editar tarefa</button>
+      }
+      @case ('confirm') {
+        <p>Queres eliminar «{{ dialog.name }}»?</p>
+        <button type="button" class="pace-button danger" (click)="close('confirm')">Eliminar</button>
+        <button type="button" class="pace-button secondary" (click)="close()">Cancelar</button>
+      }
+      @case ('image') {
+        <button type="button" class="pace-button secondary" (click)="close('select')">Tirar fotografia</button>
+        <button type="button" class="pace-button secondary" (click)="close('select')">Escolher da galeria</button>
+      }
+      @case ('reschedule') {
+        @for (option of rescheduleOptions; track option) {
+          <button type="button" class="pace-button secondary" (click)="close('select')">{{ option }}</button>
+        }
+      }
+    }
+  </div>
+</ion-content>

@@ -1,17 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonicModule } from '@ionic/angular/lazy';
 
-import { projects } from '../example-projects';
+import { PaceDialogs } from '../dialogs/pace-dialogs';
+import { categories, projects } from '../pace-data';
+import { PaceNavComponent } from '../pace-nav.component';
 
 @Component({
   selector: 'app-categories',
-  imports: [IonicModule, RouterLink],
+  imports: [IonicModule, RouterLink, PaceNavComponent],
   templateUrl: './categories.page.html',
 })
 export class CategoriesPage {
-  readonly categories = Array.from(new Set(projects.map(project => project.category)), name => ({
-    name,
-    projects: projects.filter(project => project.category === name),
+  readonly dialogs = inject(PaceDialogs);
+  readonly groups = categories.map(category => ({
+    category,
+    projects: projects.filter(project => project.category === category.name),
   }));
 }

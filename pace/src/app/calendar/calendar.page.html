@@ -1,0 +1,49 @@
+<ion-content class="pace-page">
+  <header class="pace-header">
+    <h1>Calendário</h1>
+  </header>
+
+  <main class="pace-main">
+    <app-pace-nav />
+    <section class="pace-card calendar pace-spaced" aria-label="Calendário mensal">
+      <div class="calendar-heading">
+        <button type="button" class="pace-button secondary" aria-label="Mês anterior" (click)="changeMonth(-1)">‹</button>
+        <h2>{{ monthLabel() }}</h2>
+        <button type="button" class="pace-button secondary" aria-label="Mês seguinte" (click)="changeMonth(1)">›</button>
+      </div>
+      <div class="calendar-grid">
+        @for (weekday of weekdays; track weekday) {
+          <span class="pace-label">{{ weekday }}</span>
+        }
+        @for (day of days(); track $index) {
+          @if (day) {
+            <button type="button" class="calendar-day" [class.today]="day.key === todayKey"
+              [attr.aria-label]="day.label + (day.marked ? ', tem tarefas' : '')"
+              [attr.aria-pressed]="day.key === selectedDay()" (click)="selectedDay.set(day.key)">
+              {{ day.day }}
+              @if (day.marked) {
+                <span class="calendar-dot" [class.overdue]="day.overdue" aria-hidden="true"></span>
+              }
+            </button>
+          } @else {
+            <span aria-hidden="true"></span>
+          }
+        }
+      </div>
+    </section>
+
+    <h2>Tarefas de {{ selectedLabel() }}</h2>
+    <ul class="pace-list">
+      @for (item of selectedTasks(); track item.task.id) {
+        <li>
+          <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'date', task: item.task, project: item.project })">
+            <strong>{{ item.task.title }}</strong>
+            <span class="pace-label">{{ item.project.name }} · Alterar data</span>
+          </button>
+        </li>
+      } @empty {
+        <li class="pace-empty">Não há tarefas previstas para este dia.</li>
+      }
+    </ul>
+  </main>
+</ion-content>

@@ -1,8 +1,16 @@
 # Pace
 
-Aplicação móvel de **gestão de tarefas** desenvolvida em **Ionic + Angular (NgModules)**, no âmbito da unidade curricular de Programação Móvel e Ubíqua (CTeSP TPSI, IPVC ESTG).
+Aplicação móvel para organizar projetos e tarefas, desenvolvida em Ionic e Angular para a unidade curricular de Programação Móvel e Ubíqua (CTeSP TPSI, ESTG/IPVC).
 
-## Funcionalidades
+## Estado do projeto
+
+Nesta fase estão montados os ecrãs de projetos, detalhe do projeto, categorias, calendário, tarefas em atraso e notificações. Os dados de exemplo estão em `src/app/pace-data.ts` e as datas são calculadas ao abrir a aplicação. Os formulários já abrem, mas ainda não guardam dados.
+
+A base dos modais está em `src/app/dialogs`. Para cada tipo de registo, criar e editar usam o mesmo formulário.
+
+Para abrir a aplicação, executa `npm ci` e depois `npm start` nesta pasta.
+
+## Funcionalidades previstas
 
 - Gestão de **categorias** de projetos (adicionar, editar, eliminar)
 - Gestão de **projetos** (nome e categoria); ao eliminar um projeto, as tarefas associadas também são eliminadas

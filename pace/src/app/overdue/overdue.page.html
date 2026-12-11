@@ -1,0 +1,31 @@
+<ion-content class="pace-page">
+  <header class="pace-header">
+    <a class="pace-back" routerLink="/home">← Projetos</a>
+    <h1>Em atraso</h1>
+  </header>
+
+  <main class="pace-main">
+    <div class="pace-actions">
+      <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'reschedule' })">Reagendar tarefas</button>
+      <label class="pace-filter">
+        Ordenar por
+        <select [(ngModel)]="order">
+          <option value="date">Mais antigas</option>
+          <option value="project">Projeto</option>
+        </select>
+      </label>
+    </div>
+    <ul class="pace-list">
+      @for (item of tasks; track item.task.id) {
+        <li>
+          <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'task', task: item.task, project: item.project })">
+            <strong>{{ item.task.title }}</strong>
+            <span class="pace-label overdue">{{ item.project.name }} · {{ item.task.date | date:'dd/MM/yyyy' }}</span>
+          </button>
+        </li>
+      } @empty {
+        <li class="pace-empty">Não há tarefas em atraso.</li>
+      }
+    </ul>
+  </main>
+</ion-content>

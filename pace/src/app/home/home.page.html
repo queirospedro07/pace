@@ -6,19 +6,42 @@
   </header>
 
   <main class="pace-main">
+    <app-pace-nav />
+    <div class="pace-summary">
+      <div><strong>{{ pendingCount }}</strong><span>Pendentes</span></div>
+      <a routerLink="/em-atraso"><strong>{{ overdueCount }}</strong><span>Em atraso</span></a>
+      <div><strong>{{ doneCount }}</strong><span>Concluídas</span></div>
+    </div>
+
+    <div class="pace-actions">
+      <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'project' })">Novo projeto</button>
+      <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'task' })">Nova tarefa</button>
+      <a class="pace-button secondary" routerLink="/notificacoes">Notificações</a>
+    </div>
+
     <div class="section-heading">
       <h2>Projetos</h2>
-      <a routerLink="/categorias">Categorias</a>
+      <label class="pace-filter">
+        Categoria
+        <select [(ngModel)]="category">
+          <option value="">Todas</option>
+          @for (item of categories; track item.name) {
+            <option [value]="item.name">{{ item.name }}</option>
+          }
+        </select>
+      </label>
     </div>
     <ul class="pace-list">
-      @for (project of projects; track project.id) {
+      @for (project of visibleProjects; track project.id) {
         <li>
-          <a class="pace-card project-link" [routerLink]="['/projetos', project.id]">
+          <a class="pace-card project-link" [style.border-left-color]="project.color" [routerLink]="['/projetos', project.id]">
             <span class="pace-label">{{ project.category }}</span>
             <strong>{{ project.name }}</strong>
             <span class="project-arrow" aria-hidden="true">›</span>
           </a>
         </li>
+      } @empty {
+        <li class="pace-empty">Ainda não há projetos.</li>
       }
     </ul>
   </main>

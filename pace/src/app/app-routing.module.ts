@@ -15,6 +15,18 @@ const routes: Routes = [
     loadComponent: () => import('./categories/categories.page').then(m => m.CategoriesPage)
   },
   {
+    path: 'calendario',
+    loadComponent: () => import('./calendar/calendar.page').then(m => m.CalendarPage)
+  },
+  {
+    path: 'em-atraso',
+    loadComponent: () => import('./overdue/overdue.page').then(m => m.OverduePage)
+  },
+  {
+    path: 'notificacoes',
+    loadComponent: () => import('./notifications/notifications.page').then(m => m.NotificationsPage)
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full'

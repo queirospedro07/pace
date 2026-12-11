@@ -113,3 +113,136 @@ ion-content.pace-page {
   outline: 2px solid #0ea5e9;
   outline-offset: 3px;
 }
+
+.pace-nav {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #e0f2fe;
+}
+
+.pace-nav a {
+  flex: 1;
+  padding: 10px 4px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.pace-nav a.active {
+  background: #1b1f23;
+  color: #f0fdff;
+}
+
+.pace-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pace-summary > * {
+  display: grid;
+  gap: 2px;
+  padding: 10px 5px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.pace-summary strong {
+  font-size: 1.3rem;
+}
+
+.pace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.pace-actions.compact {
+  margin: 6px 0 0;
+}
+
+.pace-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0c2431;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.pace-button.secondary {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.pace-button.danger {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.pace-card-button {
+  width: 100%;
+  color: #1b1f23;
+  text-align: left;
+}
+
+.pace-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.pace-filter select {
+  min-height: 40px;
+  border: 1px solid #94a3b8;
+  border-radius: 9px;
+  background: #fff;
+  color: #1b1f23;
+}
+
+.pace-spaced {
+  margin-bottom: 16px;
+}
+
+.pace-label.overdue {
+  color: #9f1239;
+}
+
+.pace-empty {
+  padding: 12px 0;
+  color: #475569;
+}
+
+.pace-page button:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+.pace-modal {
+  --max-width: 520px;
+  --max-height: 90%;
+  --border-radius: 20px;
+}
+
+.pace-modal ion-toolbar {
+  --background: #1b1f23;
+  --color: #f0fdff;
+}
+
+.pace-modal ion-toolbar ion-button {
+  --color: #7dd3fc;
+}

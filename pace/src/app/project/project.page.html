@@ -7,13 +7,32 @@
     </header>
 
     <main class="pace-main">
+      <div class="pace-actions">
+        <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'task', project })">Nova tarefa</button>
+        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'project', project })">Editar projeto</button>
+      </div>
       <h2>Tarefas</h2>
+      <label class="pace-filter pace-spaced">
+        Estado
+        <select [(ngModel)]="filter">
+          <option value="all">Todas</option>
+          <option value="pending">Pendentes</option>
+          <option value="overdue">Em atraso</option>
+          <option value="done">Concluídas</option>
+        </select>
+      </label>
       <ul class="pace-list">
-        @for (task of project.tasks; track task.title) {
-          <li class="pace-card">
-            <strong>{{ task.title }}</strong>
-            <span class="pace-label">{{ task.done ? 'Concluída' : 'Pendente' }}</span>
+        @for (task of visibleTasks(project.tasks); track task.id) {
+          <li>
+            <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'task', project, task })">
+              <strong>{{ task.title }}</strong>
+              <span class="pace-label" [class.overdue]="isOverdue(task)">
+                {{ task.date | date:'dd/MM/yyyy' }} · {{ task.done ? 'Concluída' : isOverdue(task) ? 'Em atraso' : 'Pendente' }}
+              </span>
+            </button>
           </li>
+        } @empty {
+          <li class="pace-empty">{{ filter === 'all' ? 'Ainda não há tarefas neste projeto.' : 'Não há tarefas com este estado.' }}</li>
         }
       </ul>
     </main>
