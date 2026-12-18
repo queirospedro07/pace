@@ -95,3 +95,14 @@ export const scheduledTasks = projects.flatMap(project => project.tasks.map(task
 export function isOverdue(task: Task): boolean {
   return !task.done && task.date < todayKey;
 }
+
+export function lateCount(tasks: Task[]): number {
+  return tasks.filter(isOverdue).length;
+}
+
+export function categoryIcon(name: string): string {
+  const icon = categories.find(category => category.name === name)?.icon;
+  if (icon === 'Livro') return 'svg/school-outline.svg';
+  if (icon === 'Pasta') return 'svg/briefcase-outline.svg';
+  return 'svg/person-outline.svg';
+}

@@ -5,7 +5,7 @@ import type { Category, Project, Task } from '../pace-data';
 
 export type PaceDialog =
   | { kind: 'task'; project?: Project; task?: Task }
-  | { kind: 'project'; project?: Project }
+  | { kind: 'project'; project?: Project; category?: string }
   | { kind: 'category'; category?: Category }
   | { kind: 'move'; project: Project; task: Task }
   | { kind: 'date'; project: Project; task: Task }
@@ -36,10 +36,13 @@ export class PaceDialogs {
 
   async open(dialog: PaceDialog): Promise<void> {
     const { PaceDialogComponent } = await import('./pace-dialog.component');
+    const sheet = dialog.kind === 'category' || dialog.kind === 'date' || dialog.kind === 'move'
+      || dialog.kind === 'image' || dialog.kind === 'reschedule';
     const overlay = await this.modal.create({
       component: PaceDialogComponent,
       componentProps: { dialog },
-      cssClass: 'pace-modal',
+      cssClass: ['pace-modal', 'pace-' + dialog.kind, ...(sheet ? ['pace-sheet'] : [])],
+      ...(sheet ? { breakpoints: [0, 1], initialBreakpoint: 1 } : {}),
       htmlAttributes: { 'aria-label': dialogTitle(dialog) },
     });
     await overlay.present();

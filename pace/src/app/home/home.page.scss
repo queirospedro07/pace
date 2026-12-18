@@ -1,25 +1,3 @@
-.section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.pace-main .project-link {
-  grid-template-columns: 1fr auto;
-  color: inherit;
-  text-decoration: none;
-}
-
-.project-link strong {
-  grid-column: 1;
-}
-
-.project-arrow {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-  color: #075985;
-  font-size: 1.5rem;
-  line-height: 1;
+.pace-header-summary p::first-letter {
+  text-transform: uppercase;
 }

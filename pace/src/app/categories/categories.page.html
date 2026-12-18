@@ -4,25 +4,44 @@
   </header>
 
   <main class="pace-main">
-    <app-pace-nav />
-    <div class="pace-actions">
-      <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'category' })">Nova categoria</button>
+    <div class="pace-section-title">
+      <h2>As tuas categorias</h2>
+      <span class="pace-label">{{ groups.length }} {{ groups.length === 1 ? 'ativa' : 'ativas' }}</span>
     </div>
     <ul class="pace-list">
       @for (group of groups; track group.category.name) {
-        <li class="pace-card" [style.border-left-color]="group.category.color">
-          <h2>{{ group.category.name }}</h2>
-          @for (project of group.projects; track project.id) {
-            <a [routerLink]="['/projetos', project.id]">{{ project.name }}</a>
-          }
-          <div class="pace-actions compact">
-            <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'category', category: group.category })">Editar categoria</button>
-            <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar categoria?', name: group.category.name })">Eliminar</button>
+        <li class="pace-card pace-category-card">
+          <div class="pace-row">
+            <span class="pace-tile" [style.background]="group.category.color">
+              <ion-icon [src]="categoryIcon(group.category.name)" aria-hidden="true"></ion-icon>
+            </span>
+            <div class="pace-row-text">
+              <h3>{{ group.category.name }}</h3>
+              <span class="pace-label">{{ group.projects.length }} {{ group.projects.length === 1 ? 'projeto' : 'projetos' }} · {{ group.taskCount }} {{ group.taskCount === 1 ? 'tarefa' : 'tarefas' }}</span>
+            </div>
+            <button type="button" class="pace-icon-button light" [attr.aria-label]="'Editar ' + group.category.name" (click)="dialogs.open({ kind: 'category', category: group.category })">
+              <ion-icon src="svg/create-outline.svg" aria-hidden="true"></ion-icon>
+            </button>
+            <button type="button" class="pace-icon-button light" [attr.aria-label]="'Eliminar ' + group.category.name" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar categoria?', name: group.category.name })">
+              <ion-icon src="svg/trash-outline.svg" aria-hidden="true"></ion-icon>
+            </button>
           </div>
+          @if (group.projects.length) {
+            <div class="pace-category-links">
+              @for (project of group.projects; track project.id) {
+                <a [routerLink]="['/projetos', project.id]">{{ project.name }}</a>
+              }
+            </div>
+          }
         </li>
       } @empty {
         <li class="pace-empty">Ainda não há categorias.</li>
       }
     </ul>
+    <button type="button" class="pace-button dashed" (click)="dialogs.open({ kind: 'category' })">+ Nova categoria</button>
   </main>
 </ion-content>
+
+<ion-footer>
+  <app-pace-nav />
+</ion-footer>

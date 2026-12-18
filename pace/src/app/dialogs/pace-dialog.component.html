@@ -1,8 +1,10 @@
-<ion-header>
+<ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>{{ dialogTitle(dialog) }}</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="close()">Fechar</ion-button>
+      <ion-button aria-label="Fechar" (click)="close()">
+        <ion-icon slot="icon-only" src="svg/close-outline.svg" aria-hidden="true"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -11,99 +13,138 @@
   <div class="dialog-body">
     @switch (dialog.kind) {
       @case ('task') {
-        <label>
-          Projeto
-          <select>
-            <option value="" disabled [selected]="!dialog.project">
-              {{ projects.length ? 'Selecionar projeto' : 'Não há projetos' }}
-            </option>
-            @for (project of projects; track project.id) {
-              <option [selected]="project.id === dialog.project?.id">{{ project.name }}</option>
-            }
-          </select>
-        </label>
+        @if (dialog.task) {
+          <button type="button" class="pace-button image-action" (click)="dialogs.open({ kind: 'image' })">
+            <ion-icon src="svg/image-outline.svg" aria-hidden="true"></ion-icon>
+            Alterar imagem
+          </button>
+        }
         <label>Título <input type="text" [value]="dialog.task?.title ?? ''"></label>
         <label>Descrição <textarea rows="3" [value]="dialog.task?.description ?? ''"></textarea></label>
-        <label>Data limite <input type="date" [value]="dialog.task?.date ?? ''"></label>
-        <label>
-          Prioridade
-          <select>
-            @for (priority of priorities; track priority) {
-              <option [selected]="priority === (dialog.task?.priority ?? 'Média')">{{ priority }}</option>
+        <div class="dialog-fields">
+          <label>
+            Projeto
+            <select>
+              <option value="" disabled [selected]="!dialog.project">
+                {{ projects.length ? 'Selecionar projeto' : 'Não há projetos' }}
+              </option>
+              @for (project of projects; track project.id) {
+                <option [selected]="project.id === dialog.project?.id">{{ project.name }}</option>
+              }
+            </select>
+          </label>
+          <label>Data limite <input type="date" [value]="dialog.task?.date ?? ''"></label>
+        </div>
+        <fieldset>
+          <legend>Prioridade</legend>
+          <div class="pace-pills">
+            @for (item of priorities; track item) {
+              <button type="button" class="pace-pill" [attr.aria-pressed]="priority === item" (click)="priority = item">{{ item }}</button>
             }
-          </select>
-        </label>
-        <label class="inline-field"><input type="checkbox"> Lembrar um dia antes</label>
-        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'image' })">Adicionar imagem</button>
+          </div>
+        </fieldset>
+        @if (dialog.task) {
+          <div class="pace-card reminder">
+            <ion-toggle>Lembrar um dia antes</ion-toggle>
+          </div>
+        } @else {
+          <button type="button" class="pace-button image-action" (click)="dialogs.open({ kind: 'image' })">
+            <ion-icon src="svg/image-outline.svg" aria-hidden="true"></ion-icon>
+            Adicionar imagem
+          </button>
+        }
         <button type="button" class="pace-button" (click)="close('save')">{{ dialog.task ? 'Guardar alterações' : 'Guardar tarefa' }}</button>
         @if (dialog.project && dialog.task) {
-          <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'move', project: dialog.project, task: dialog.task })">Mover para outro projeto</button>
+          <button type="button" class="pace-button outline" (click)="dialogs.open({ kind: 'move', project: dialog.project, task: dialog.task })">Mover para outro projeto</button>
           <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar tarefa?', name: dialog.task.title })">Eliminar tarefa</button>
         }
       }
       @case ('project') {
         <label>Nome do projeto <input type="text" [value]="dialog.project?.name ?? ''"></label>
-        <label>
-          Categoria
-          <select>
-            <option value="" disabled [selected]="!dialog.project?.category">
-              {{ categories.length ? 'Selecionar categoria' : 'Não há categorias' }}
-            </option>
+        <fieldset>
+          <legend>Categoria</legend>
+          <div class="pace-pills">
             @for (category of categories; track category.name) {
-              <option [selected]="category.name === dialog.project?.category">{{ category.name }}</option>
+              <button type="button" class="pace-pill" [attr.aria-pressed]="pickedCategory === category.name" (click)="pickedCategory = category.name">
+                <ion-icon [src]="categoryIcon(category.name)" aria-hidden="true"></ion-icon>
+                {{ category.name }}
+              </button>
+            } @empty {
+              <span class="pace-label">Não há categorias</span>
             }
-          </select>
-        </label>
-        <label class="inline-field">Cor <input type="color" [value]="dialog.project?.color ?? '#38bdf8'"></label>
-        <button type="button" class="pace-button" (click)="close('save')">{{ dialog.project ? 'Guardar alterações' : 'Guardar projeto' }}</button>
+          </div>
+        </fieldset>
+        <ng-container [ngTemplateOutlet]="colors"></ng-container>
+        <button type="button" class="pace-button" (click)="close('save')">{{ dialog.project ? 'Guardar alterações' : 'Criar projeto' }}</button>
         @if (dialog.project) {
           <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar projeto?', name: dialog.project.name })">Eliminar projeto</button>
         }
       }
       @case ('category') {
         <label>Nome da categoria <input type="text" [value]="dialog.category?.name ?? ''"></label>
-        <label>
-          Ícone
-          <select>
-            @for (icon of icons; track icon) {
-              <option [selected]="icon === (dialog.category?.icon ?? icons[0])">{{ icon }}</option>
+        <fieldset>
+          <legend>Ícone</legend>
+          <div class="icon-options">
+            @for (item of icons; track item.label) {
+              <button type="button" class="pace-icon-button" [attr.aria-label]="item.label" [attr.aria-pressed]="icon === item.label" (click)="icon = item.label">
+                <ion-icon [src]="item.src" aria-hidden="true"></ion-icon>
+              </button>
             }
-          </select>
-        </label>
-        <label class="inline-field">Cor <input type="color" [value]="dialog.category?.color ?? '#38bdf8'"></label>
+          </div>
+        </fieldset>
+        <ng-container [ngTemplateOutlet]="colors"></ng-container>
         <button type="button" class="pace-button" (click)="close('save')">{{ dialog.category ? 'Guardar alterações' : 'Guardar categoria' }}</button>
         @if (dialog.category) {
           <button type="button" class="pace-button danger" (click)="dialogs.open({ kind: 'confirm', title: 'Eliminar categoria?', name: dialog.category.name })">Eliminar categoria</button>
         }
       }
       @case ('move') {
-        <p>{{ dialog.task.title }}</p>
-        <label>
-          Projeto de destino
-          <select>
+        <p class="pace-label">{{ dialog.task.title }}</p>
+        <fieldset>
+          <legend>Projeto de destino</legend>
+          <div class="pace-list">
             @for (project of projects; track project.id) {
-              @if (project.id !== dialog.project.id) {
-                <option>{{ project.name }}</option>
-              }
+              <button type="button" class="pace-card pace-card-button move-option" [disabled]="project.id === dialog.project.id"
+                [attr.aria-pressed]="destination === project.id" (click)="destination = project.id">
+                <span class="pace-row">
+                  <span class="pace-tile" [style.background]="project.color">
+                    <ion-icon [src]="categoryIcon(project.category)" aria-hidden="true"></ion-icon>
+                  </span>
+                  <span class="pace-row-text"><strong>{{ project.name }}</strong><span class="pace-label">{{ project.category }}</span></span>
+                  @if (project.id === dialog.project.id) { <span class="pace-tag">Atual</span> }
+                  @else if (destination === project.id) { <ion-icon src="svg/checkmark-circle.svg" aria-hidden="true"></ion-icon> }
+                </span>
+              </button>
             }
-          </select>
-        </label>
-        <button type="button" class="pace-button" (click)="close('save')">Mover tarefa</button>
+          </div>
+        </fieldset>
+        <button type="button" class="pace-button" [disabled]="!destination" (click)="close('save')">Mover tarefa</button>
       }
       @case ('date') {
-        <p>{{ dialog.task.title }}</p>
-        <label>Nova data <input type="date" [value]="dialog.task.date"></label>
+        <div class="pace-row">
+          <span class="pace-tile"><ion-icon src="svg/checkmark-outline.svg" aria-hidden="true"></ion-icon></span>
+          <span class="pace-row-text">
+            <strong>{{ dialog.task.title }}</strong>
+            <span class="pace-label">{{ dialog.project.name }} · {{ dialog.project.category }}</span>
+          </span>
+        </div>
+        <label>Data limite <input type="date" [value]="dialog.task.date"></label>
         <button type="button" class="pace-button" (click)="close('save')">Guardar data</button>
-        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'task', project: dialog.project, task: dialog.task })">Editar tarefa</button>
+        <button type="button" class="pace-button outline" (click)="dialogs.open({ kind: 'task', project: dialog.project, task: dialog.task })">Editar tarefa</button>
       }
       @case ('confirm') {
-        <p>Queres eliminar «{{ dialog.name }}»?</p>
+        <div class="confirm-icon"><ion-icon src="svg/trash-outline.svg" aria-hidden="true"></ion-icon></div>
+        <p class="confirm-copy">Queres eliminar «{{ dialog.name }}»?</p>
         <button type="button" class="pace-button danger" (click)="close('confirm')">Eliminar</button>
-        <button type="button" class="pace-button secondary" (click)="close()">Cancelar</button>
+        <button type="button" class="pace-button outline" (click)="close()">Cancelar</button>
       }
       @case ('image') {
-        <button type="button" class="pace-button secondary" (click)="close('select')">Tirar fotografia</button>
-        <button type="button" class="pace-button secondary" (click)="close('select')">Escolher da galeria</button>
+        <button type="button" class="pace-button secondary" (click)="close('select')">
+          <ion-icon src="svg/camera-outline.svg" aria-hidden="true"></ion-icon> Tirar fotografia
+        </button>
+        <button type="button" class="pace-button secondary" (click)="close('select')">
+          <ion-icon src="svg/images-outline.svg" aria-hidden="true"></ion-icon> Escolher da galeria
+        </button>
       }
       @case ('reschedule') {
         @for (option of rescheduleOptions; track option) {
@@ -113,3 +154,14 @@
     }
   </div>
 </ion-content>
+
+<ng-template #colors>
+  <fieldset>
+    <legend>Cor</legend>
+    <div class="icon-options">
+      @for (item of palette; track item.value) {
+        <button type="button" class="color-option" [style.background]="item.value" [attr.aria-label]="item.label" [attr.aria-pressed]="color === item.value" (click)="color = item.value"></button>
+      }
+    </div>
+  </fieldset>
+</ng-template>

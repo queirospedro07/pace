@@ -1,48 +1,86 @@
 <ion-content class="pace-page">
   <header class="pace-header">
-    <img src="assets/pace.svg" alt="" width="44" height="44">
-    <h1>Pace</h1>
-    <p>Gestão de tarefas e projetos</p>
-  </header>
+    <div class="pace-topbar">
+      <div class="pace-brand"><img src="assets/pace.svg" alt="" width="32" height="32"> Pace</div>
+      <a routerLink="/notificacoes" class="pace-icon-button" aria-label="Notificações">
+        <ion-icon src="svg/notifications-outline.svg" aria-hidden="true"></ion-icon>
+      </a>
+    </div>
 
-  <main class="pace-main">
-    <app-pace-nav />
+    <div class="pace-header-summary">
+      <div>
+        <p>{{ category ? 'Categoria' : dateLabel }}</p>
+        <h1>{{ category || todayTitle }}</h1>
+      </div>
+    </div>
+
     <div class="pace-summary">
       <div><strong>{{ pendingCount }}</strong><span>Pendentes</span></div>
       <a routerLink="/em-atraso"><strong>{{ overdueCount }}</strong><span>Em atraso</span></a>
       <div><strong>{{ doneCount }}</strong><span>Concluídas</span></div>
     </div>
+  </header>
 
-    <div class="pace-actions">
-      <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'project' })">Novo projeto</button>
-      <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'task' })">Nova tarefa</button>
-      <a class="pace-button secondary" routerLink="/notificacoes">Notificações</a>
+  <main class="pace-main pace-with-fab">
+    <div class="pace-pills" aria-label="Filtrar por categoria">
+      <button type="button" class="pace-pill" [attr.aria-pressed]="!category" (click)="category = ''">Todas</button>
+      @for (item of categories; track item.name) {
+        <button type="button" class="pace-pill" [attr.aria-pressed]="category === item.name" (click)="category = item.name">
+          <ion-icon [src]="categoryIcon(item.name)" aria-hidden="true"></ion-icon>
+          {{ item.name }}
+        </button>
+      }
     </div>
 
-    <div class="section-heading">
-      <h2>Projetos</h2>
-      <label class="pace-filter">
-        Categoria
-        <select [(ngModel)]="category">
-          <option value="">Todas</option>
-          @for (item of categories; track item.name) {
-            <option [value]="item.name">{{ item.name }}</option>
-          }
-        </select>
-      </label>
+    <div class="pace-section-title">
+      <h2>{{ category ? 'Projetos em ' + category : 'Os teus projetos' }}</h2>
+      <span class="pace-label">{{ visibleProjects.length }} {{ visibleProjects.length === 1 ? 'projeto' : 'projetos' }}</span>
     </div>
+
     <ul class="pace-list">
       @for (project of visibleProjects; track project.id) {
         <li>
-          <a class="pace-card project-link" [style.border-left-color]="project.color" [routerLink]="['/projetos', project.id]">
-            <span class="pace-label">{{ project.category }}</span>
-            <strong>{{ project.name }}</strong>
-            <span class="project-arrow" aria-hidden="true">›</span>
+          <a class="pace-card pace-project-card" [routerLink]="['/projetos', project.id]">
+            <div class="pace-row">
+              <span class="pace-tile" [style.background]="project.color">
+                <ion-icon [src]="categoryIcon(project.category)" aria-hidden="true"></ion-icon>
+              </span>
+              <span class="pace-row-text">
+                <strong>{{ project.name }}</strong>
+                <span class="pace-label">{{ project.tasks.length }} {{ project.tasks.length === 1 ? 'tarefa' : 'tarefas' }}</span>
+              </span>
+            </div>
+            <div class="pace-tags">
+              <span class="pace-tag">{{ project.category }}</span>
+              @if (lateCount(project.tasks); as count) {
+                <span class="pace-tag overdue">{{ count }} em atraso</span>
+              }
+            </div>
           </a>
         </li>
       } @empty {
         <li class="pace-empty">Ainda não há projetos.</li>
       }
     </ul>
+
+    @if (category) {
+      <button type="button" class="pace-button dashed" (click)="openProject()">+ Novo projeto em {{ category }}</button>
+    }
   </main>
+
+  <div slot="fixed" class="pace-fab">
+    @if (showActions) {
+      <div class="pace-fab-menu">
+        <button type="button" class="pace-button secondary" (click)="openProject()">Novo projeto</button>
+        <button type="button" class="pace-button secondary" (click)="openTask()">Nova tarefa</button>
+      </div>
+    }
+    <button type="button" class="pace-button pace-fab-button" aria-label="Ações de criação" [attr.aria-expanded]="showActions" (click)="showActions = !showActions">
+      <ion-icon [src]="showActions ? 'svg/close-outline.svg' : 'svg/add-outline.svg'" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
 </ion-content>
+
+<ion-footer>
+  <app-pace-nav />
+</ion-footer>

@@ -1,31 +1,41 @@
 <ion-content class="pace-page">
   <header class="pace-header">
-    <a class="pace-back" routerLink="/home">← Projetos</a>
+    <a class="pace-icon-button" routerLink="/home" aria-label="Voltar a Projetos">
+      <ion-icon src="svg/chevron-back-outline.svg" aria-hidden="true"></ion-icon>
+    </a>
     <h1>Em atraso</h1>
+    <p>{{ tasks.length }} {{ tasks.length === 1 ? 'tarefa precisa' : 'tarefas precisam' }} de atenção</p>
   </header>
 
   <main class="pace-main">
-    <div class="pace-actions">
-      <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'reschedule' })">Reagendar tarefas</button>
-      <label class="pace-filter">
-        Ordenar por
-        <select [(ngModel)]="order">
-          <option value="date">Mais antigas</option>
-          <option value="project">Projeto</option>
-        </select>
-      </label>
+    <div class="pace-pills" aria-label="Ordenar tarefas em atraso">
+      <button type="button" class="pace-pill" [attr.aria-pressed]="order === 'date'" (click)="order = 'date'">Mais antigas</button>
+      <button type="button" class="pace-pill" [attr.aria-pressed]="order === 'project'" (click)="order = 'project'">Por projeto</button>
     </div>
     <ul class="pace-list">
       @for (item of tasks; track item.task.id) {
         <li>
-          <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'task', task: item.task, project: item.project })">
-            <strong>{{ item.task.title }}</strong>
-            <span class="pace-label overdue">{{ item.project.name }} · {{ item.task.date | date:'dd/MM/yyyy' }}</span>
+          <button type="button" class="pace-card pace-card-button pace-task-card overdue" (click)="dialogs.open({ kind: 'task', task: item.task, project: item.project })">
+            <span class="pace-task-state"></span>
+            <span class="pace-row-text">
+              <strong>{{ item.task.title }}</strong>
+              <span class="pace-label">{{ item.project.name }} · {{ item.project.category }}</span>
+              <span class="pace-tag overdue">
+                <ion-icon src="svg/time-outline.svg" aria-hidden="true"></ion-icon>
+                {{ item.task.date | date:'dd/MM/yyyy' }}
+              </span>
+            </span>
+            <ion-icon class="pace-row-action" src="svg/create-outline.svg" aria-hidden="true"></ion-icon>
           </button>
         </li>
       } @empty {
         <li class="pace-empty">Não há tarefas em atraso.</li>
       }
     </ul>
+    <button type="button" class="pace-button outline pace-full-action" (click)="dialogs.open({ kind: 'reschedule' })">Reagendar tarefas</button>
   </main>
 </ion-content>
+
+<ion-footer>
+  <app-pace-nav [projectSection]="true" />
+</ion-footer>

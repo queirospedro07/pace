@@ -1,45 +1,75 @@
 <ion-content class="pace-page">
   @if (project$ | async; as project) {
     <header class="pace-header">
-      <a class="pace-back" routerLink="/home">← Projetos</a>
-      <h1>{{ project.name }}</h1>
-      <p>{{ project.category }}</p>
+      <div class="pace-topbar">
+        <a class="pace-icon-button" routerLink="/home" aria-label="Voltar a Projetos">
+          <ion-icon src="svg/chevron-back-outline.svg" aria-hidden="true"></ion-icon>
+        </a>
+        <button type="button" class="pace-icon-button" aria-label="Editar projeto" (click)="dialogs.open({ kind: 'project', project })">
+          <ion-icon src="svg/ellipsis-vertical.svg" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <div class="pace-header-summary">
+        <span class="pace-tile" [style.background]="project.color">
+          <ion-icon [src]="categoryIcon(project.category)" aria-hidden="true"></ion-icon>
+        </span>
+        <div class="pace-row-text">
+          <h1>{{ project.name }}</h1>
+          <p>{{ project.category }} · {{ project.tasks.length }} {{ project.tasks.length === 1 ? 'tarefa' : 'tarefas' }}</p>
+        </div>
+      </div>
     </header>
 
-    <main class="pace-main">
-      <div class="pace-actions">
-        <button type="button" class="pace-button" (click)="dialogs.open({ kind: 'task', project })">Nova tarefa</button>
-        <button type="button" class="pace-button secondary" (click)="dialogs.open({ kind: 'project', project })">Editar projeto</button>
-      </div>
-      <h2>Tarefas</h2>
-      <label class="pace-filter pace-spaced">
-        Estado
-        <select [(ngModel)]="filter">
-          <option value="all">Todas</option>
-          <option value="pending">Pendentes</option>
-          <option value="overdue">Em atraso</option>
-          <option value="done">Concluídas</option>
-        </select>
-      </label>
-      <ul class="pace-list">
-        @for (task of visibleTasks(project.tasks); track task.id) {
-          <li>
-            <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'task', project, task })">
-              <strong>{{ task.title }}</strong>
-              <span class="pace-label" [class.overdue]="isOverdue(task)">
-                {{ task.date | date:'dd/MM/yyyy' }} · {{ task.done ? 'Concluída' : isOverdue(task) ? 'Em atraso' : 'Pendente' }}
-              </span>
-            </button>
-          </li>
-        } @empty {
-          <li class="pace-empty">{{ filter === 'all' ? 'Ainda não há tarefas neste projeto.' : 'Não há tarefas com este estado.' }}</li>
+    <main class="pace-main pace-with-fab">
+      <div class="pace-pills" aria-label="Filtrar por estado">
+        @for (item of filters; track item.value) {
+          <button type="button" class="pace-pill" [attr.aria-pressed]="filter === item.value" (click)="filter = item.value">{{ item.label }}</button>
         }
-      </ul>
+      </div>
+      @for (group of taskGroups(project.tasks); track group.title) {
+        <section class="pace-task-section">
+          <h2 class="pace-section-title" [class.overdue]="group.overdue">{{ group.title }}</h2>
+          <ul class="pace-list">
+            @for (task of group.tasks; track task.id) {
+              <li>
+                <button type="button" class="pace-card pace-card-button pace-task-card" [class.overdue]="group.overdue" (click)="dialogs.open({ kind: 'task', project, task })">
+                  <span class="pace-task-state" [class.checked]="task.done">
+                    @if (task.done) { <ion-icon src="svg/checkmark-outline.svg" aria-hidden="true"></ion-icon> }
+                  </span>
+                  <span class="pace-row-text">
+                    <strong>{{ task.title }}</strong>
+                    <span class="pace-label">{{ task.description }}</span>
+                    <span class="pace-tag" [class.overdue]="group.overdue">
+                      <ion-icon src="svg/calendar-outline.svg" aria-hidden="true"></ion-icon>
+                      {{ task.date | date:'dd/MM' }}{{ task.done ? ' · Concluída' : '' }}
+                    </span>
+                  </span>
+                  <ion-icon class="pace-row-action" src="svg/create-outline.svg" aria-hidden="true"></ion-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p class="pace-empty">{{ filter === 'all' ? 'Ainda não há tarefas neste projeto.' : 'Não há tarefas com este estado.' }}</p>
+      }
     </main>
+
+    <div slot="fixed" class="pace-fab">
+      <button type="button" class="pace-button pace-fab-button" aria-label="Nova tarefa" (click)="dialogs.open({ kind: 'task', project })">
+        <ion-icon src="svg/add-outline.svg" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
   } @else {
     <header class="pace-header">
-      <a class="pace-back" routerLink="/home">← Projetos</a>
+      <a class="pace-icon-button" routerLink="/home" aria-label="Voltar a Projetos">
+        <ion-icon src="svg/chevron-back-outline.svg" aria-hidden="true"></ion-icon>
+      </a>
       <h1>Projeto indisponível</h1>
     </header>
   }
 </ion-content>
+
+<ion-footer>
+  <app-pace-nav [projectSection]="true" />
+</ion-footer>

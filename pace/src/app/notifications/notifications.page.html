@@ -1,13 +1,16 @@
 <ion-content class="pace-page">
   <header class="pace-header">
-    <a class="pace-back" routerLink="/home">← Projetos</a>
+    <a class="pace-icon-button" routerLink="/home" aria-label="Voltar a Projetos">
+      <ion-icon src="svg/chevron-back-outline.svg" aria-hidden="true"></ion-icon>
+    </a>
     <h1>Notificações</h1>
+    <p>Lembretes e datas limite</p>
   </header>
 
   <main class="pace-main">
     <h2>Definições</h2>
-    <div class="pace-card pace-spaced">
-      <ion-toggle [checked]="true">Lembretes de prazo</ion-toggle>
+    <div class="pace-card pace-notification pace-spaced">
+      <ion-toggle [checked]="true">Lembrar antes da data limite</ion-toggle>
       <ion-toggle>Alertas de tarefas em atraso</ion-toggle>
     </div>
     <h2>Alertas recentes</h2>

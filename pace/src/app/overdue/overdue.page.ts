@@ -1,15 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { PaceDialogs } from '../dialogs/pace-dialogs';
+import { PaceNavComponent } from '../pace-nav.component';
 import { isOverdue, scheduledTasks } from '../pace-data';
 
 @Component({
   selector: 'app-overdue',
-  imports: [DatePipe, FormsModule, IonicModule, RouterLink],
+  imports: [DatePipe, IonicModule, RouterLink, PaceNavComponent],
   templateUrl: './overdue.page.html',
 })
 export class OverduePage {

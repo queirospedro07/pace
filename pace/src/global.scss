@@ -34,47 +34,142 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+
+:root {
+  --pace-dark: #1b1f23;
+  --pace-muted: #52616a;
+  --pace-sky: #31b9e8;
+  --pace-surface: #effbfe;
+  --pace-border: #dce8ed;
+  --pace-danger: #9f1239;
+  --pace-layout: 680px;
+  --ion-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.pace-splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: var(--pace-dark);
+  color: #fff;
+  font: 800 2rem var(--ion-font-family);
+}
 
 ion-content.pace-page {
-  --background: #f0fdff;
-  --color: #1b1f23;
+  --background: var(--pace-surface);
+  --color: var(--pace-dark);
+  font-family: var(--ion-font-family);
 }
 
 .pace-header {
-  background: #1b1f23;
+  background: var(--pace-dark);
   color: #f0fdff;
-  border-radius: 0 0 30px 30px;
-  box-shadow: 0 8px 24px rgba(27, 31, 35, 0.15);
-  padding: clamp(24px, 5vw, 48px) max(20px, calc((100% - 680px) / 2));
+  border-radius: 0 0 20px 20px;
+  padding: calc(20px + var(--ion-safe-area-top, 0px)) max(18px, calc((100% - var(--pace-layout)) / 2)) 22px;
 }
 
 .pace-header h1 {
-  margin: 12px 0 4px;
+  margin: 4px 0 2px;
   color: inherit;
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 5vw, 2rem);
   font-weight: 800;
+  line-height: 1.15;
+}
+
+.pace-header > .pace-icon-button + h1 {
+  margin-top: 16px;
 }
 
 .pace-header p {
   margin: 0;
   color: #b7c8ce;
+  font-size: 0.82rem;
+}
+
+.pace-topbar,
+.pace-header-summary,
+.pace-section-title,
+.pace-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pace-topbar,
+.pace-header-summary,
+.pace-section-title {
+  justify-content: space-between;
+}
+
+.pace-header-summary {
+  margin-top: 14px;
+}
+
+.pace-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.pace-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pace-summary > * {
+  display: grid;
+  padding: 10px;
+  border: 1px solid #414a51;
+  border-radius: 13px;
+  background: #2b3238;
+  color: #eefbff;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.pace-summary strong {
+  font-size: 1.35rem;
+}
+
+.pace-summary a strong {
+  color: #72dcff;
 }
 
 .pace-main {
-  width: min(680px, calc(100% - 40px));
-  margin: 28px auto;
+  width: min(var(--pace-layout), calc(100% - 36px));
+  margin: 18px auto 24px;
 }
 
 .pace-main h2 {
-  margin: 0 0 16px;
-  font-size: 1.375rem;
+  margin: 0 0 10px;
+  font-size: 1.03rem;
   font-weight: 800;
+}
+
+.pace-section-title {
+  margin-bottom: 10px;
+}
+
+.pace-main .pace-section-title h2 {
+  margin: 0;
+}
+
+.pace-capitalize::first-letter {
+  text-transform: uppercase;
 }
 
 .pace-list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -82,104 +177,195 @@ ion-content.pace-page {
 
 .pace-card {
   display: grid;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid rgba(27, 31, 35, 0.08);
-  border-left: 4px solid #38bdf8;
-  border-radius: 18px;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--pace-border);
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 4px 20px rgba(27, 31, 35, 0.05);
+}
+
+.pace-project-card,
+.pace-card-button {
+  width: 100%;
+  color: var(--pace-dark);
+  text-align: left;
+  text-decoration: none;
+}
+
+.pace-row-text {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.pace-row-text h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
 }
 
 .pace-label {
-  color: #475569;
-  font-size: 0.875rem;
+  color: var(--pace-muted);
+  font-size: 0.78rem;
 }
 
-.pace-back {
-  color: #7dd3fc;
+.pace-tile,
+.pace-icon-button {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  text-decoration: none;
 }
 
-.pace-main .pace-card h2 {
-  margin: 0;
+.pace-tile {
+  background: var(--pace-sky);
+  color: #083344;
+  font-size: 1.15rem;
+}
+
+.pace-icon-button {
+  background: #2c343a;
+  border-color: #424a50;
+  color: #effbff;
+  font-size: 1.15rem;
+}
+
+.pace-icon-button.light,
+.pace-row-action {
+  background: #fff;
+  border: 1px solid var(--pace-border);
+  color: var(--pace-dark);
+}
+
+.pace-row-action {
+  justify-self: end;
+  padding: 7px;
+  border-radius: 10px;
   font-size: 1rem;
 }
 
-.pace-main a {
-  color: #075985;
-}
-
-.pace-page a:focus-visible {
-  outline: 2px solid #0ea5e9;
-  outline-offset: 3px;
-}
-
-.pace-nav {
+.pace-tags {
   display: flex;
-  gap: 6px;
-  padding: 4px;
-  margin-bottom: 20px;
-  border-radius: 14px;
-  background: #e0f2fe;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
-.pace-nav a {
-  flex: 1;
-  padding: 10px 4px;
-  border-radius: 10px;
-  text-align: center;
-  text-decoration: none;
-  font-weight: 650;
+.pace-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #dff4fc;
+  color: #07536c;
+  font-size: 0.74rem;
+  line-height: 1.2;
 }
 
-.pace-nav a.active {
-  background: #1b1f23;
-  color: #f0fdff;
+.pace-tag.overdue {
+  background: #ffe4e6;
+  color: var(--pace-danger);
 }
 
-.pace-summary {
+.pace-task-section + .pace-task-section {
+  margin-top: 16px;
+}
+
+.pace-task-section h2.overdue {
+  color: var(--pace-danger);
+}
+
+.pace-task-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.pace-task-card.overdue {
+  border-color: #f5d6dc;
+  background: #fff5f6;
+}
+
+.pace-task-state {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid #0284c7;
+  border-radius: 8px;
+}
+
+.pace-task-card.overdue .pace-task-state {
+  border-color: var(--pace-danger);
+}
+
+.pace-task-state.checked {
+  background: var(--pace-sky);
+}
+
+.pace-category-links {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-}
-
-.pace-summary > * {
-  display: grid;
-  gap: 2px;
-  padding: 10px 5px;
-  border-radius: 12px;
-  background: #fff;
-  text-align: center;
+  padding-left: 51px;
   font-size: 0.8rem;
 }
 
-.pace-summary strong {
-  font-size: 1.3rem;
+.pace-category-links a {
+  color: #075985;
 }
 
-.pace-actions {
+.pace-pills {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  margin: 0 0 9px;
+  scrollbar-width: thin;
 }
 
-.pace-actions.compact {
-  margin: 6px 0 0;
+.pace-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--pace-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pace-dark);
+  font-size: 0.8rem;
+}
+
+.pace-pill[aria-pressed='true'] {
+  border-color: var(--pace-sky);
+  background: var(--pace-sky);
+  color: #102b37;
+  font-weight: 700;
 }
 
 .pace-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
+  gap: 6px;
+  min-height: 45px;
   padding: 9px 13px;
-  border-radius: 12px;
-  background: #38bdf8;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: var(--pace-sky);
   color: #0c2431;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -188,61 +374,130 @@ ion-content.pace-page {
   color: #075985;
 }
 
+.pace-button.outline,
+.pace-button.dashed {
+  border-color: #435d69;
+  background: transparent;
+  color: var(--pace-dark);
+}
+
+.pace-button.dashed {
+  border: 1px dashed #0284c7;
+}
+
 .pace-button.danger {
-  background: #ffe4e6;
-  color: #9f1239;
+  background: var(--pace-danger);
+  color: #fff;
 }
 
-.pace-card-button {
+.pace-full-action,
+.pace-main > .pace-button.dashed {
   width: 100%;
-  color: #1b1f23;
-  text-align: left;
+  margin-top: 12px;
 }
 
-.pace-filter {
-  display: inline-flex;
-  align-items: center;
+.pace-with-fab {
+  padding-bottom: 56px;
+}
+
+.pace-fab {
+  position: absolute;
+  right: max(18px, calc((100% - var(--pace-layout)) / 2));
+  bottom: 16px;
+  display: grid;
+  justify-items: end;
   gap: 8px;
-  font-size: 0.88rem;
 }
 
-.pace-filter select {
-  min-height: 40px;
-  border: 1px solid #94a3b8;
-  border-radius: 9px;
+.pace-fab-button {
+  width: 51px;
+  height: 51px;
+  border: 1px solid #1299c9;
+  border-radius: 12px;
+  font-size: 1.45rem;
+}
+
+.pace-fab-menu {
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--pace-border);
+  border-radius: 12px;
   background: #fff;
-  color: #1b1f23;
 }
 
 .pace-spaced {
   margin-bottom: 16px;
 }
 
-.pace-label.overdue {
-  color: #9f1239;
+.pace-notification ion-toggle {
+  --handle-background-checked: white;
+  --track-background-checked: #0ea5e9;
 }
 
 .pace-empty {
-  padding: 12px 0;
-  color: #475569;
+  padding: 10px 0;
+  color: var(--pace-muted);
 }
 
-.pace-page button:focus-visible {
+.pace-page :is(a, button, input, select, textarea):focus-visible {
   outline: 2px solid #0284c7;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .pace-modal {
   --max-width: 520px;
-  --max-height: 90%;
-  --border-radius: 20px;
+  --height: 100%;
+  --max-height: 100%;
+  --border-radius: 0;
+}
+
+.pace-modal.pace-sheet {
+  --height: min(440px, 88%);
+  --border-radius: 24px 24px 0 0;
+}
+
+.pace-modal.pace-sheet.pace-image,
+.pace-modal.pace-sheet.pace-reschedule {
+  --height: min(290px, 85%);
+}
+
+.pace-modal.pace-confirm {
+  --width: min(390px, calc(100% - 36px));
+  --height: 290px;
+  --backdrop-opacity: 0.38;
+  --border-radius: 22px;
+}
+
+.pace-modal:not(.pace-sheet, .pace-confirm) ion-header {
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
 }
 
 .pace-modal ion-toolbar {
-  --background: #1b1f23;
+  --background: var(--pace-dark);
   --color: #f0fdff;
+  --border-width: 0;
 }
 
 .pace-modal ion-toolbar ion-button {
-  --color: #7dd3fc;
+  --color: #b8edff;
+}
+
+.pace-sheet ion-toolbar,
+.pace-confirm ion-toolbar {
+  --background: #fff;
+  --color: var(--pace-dark);
+}
+
+.pace-sheet ion-toolbar ion-button,
+.pace-confirm ion-toolbar ion-button {
+  --color: #075985;
+}
+
+@media (min-width: 600px) {
+  .pace-modal:not(.pace-sheet, .pace-confirm) {
+    --height: min(780px, 92%);
+    --border-radius: 24px;
+  }
 }

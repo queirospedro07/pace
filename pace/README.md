@@ -8,6 +8,8 @@ Nesta fase estão montados os ecrãs de projetos, detalhe do projeto, categorias
 
 A base dos modais está em `src/app/dialogs`. Para cada tipo de registo, criar e editar usam o mesmo formulário.
 
+A pesquisa de categorias, os anéis de progresso, a pré-visualização de projetos, os atalhos do formulário de data e a escolha da antecedência dos lembretes ficam para uma fase posterior.
+
 Para abrir a aplicação, executa `npm ci` e depois `npm start` nesta pasta.
 
 ## Funcionalidades previstas

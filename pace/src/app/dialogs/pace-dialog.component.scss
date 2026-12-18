@@ -1,34 +1,121 @@
 .dialog-body {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   max-width: 520px;
-  padding: 20px;
+  padding: 18px 16px;
   margin: 0 auto;
 }
 
-label {
+label,
+fieldset {
   display: grid;
+  min-width: 0;
   gap: 6px;
-  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
 }
 
-.inline-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+legend {
+  padding: 0 0 6px;
 }
 
-input:not([type='checkbox'], [type='color']), select, textarea {
+input,
+select,
+textarea {
+  min-width: 0;
   width: 100%;
-  border: 1px solid #94a3b8;
-  border-radius: 10px;
-  padding: 10px 12px;
+  border: 1px solid var(--pace-border);
+  border-radius: 12px;
+  padding: 11px 10px;
   background: #fff;
-  color: #1b1f23;
+  color: var(--pace-dark);
 }
 
 textarea {
   resize: vertical;
+}
+
+.dialog-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 8px;
+}
+
+.icon-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-options .pace-icon-button {
+  background: #dcf4ff;
+  color: #075985;
+}
+
+.icon-options .pace-icon-button[aria-pressed="true"] {
+  border-color: #0284c7;
+  background: var(--pace-sky);
+  color: var(--pace-dark);
+}
+
+.color-option {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--pace-border);
+  border-radius: 50%;
+}
+
+.color-option[aria-pressed="true"] {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.color-option:focus-visible {
+  outline-offset: 3px;
+}
+
+.image-action {
+  min-height: 64px;
+}
+
+.reminder ion-toggle {
+  --track-background-checked: #0ea5e9;
+}
+
+.pace-pills {
+  margin-bottom: 0;
+}
+
+.move-option[aria-pressed="true"] {
+  border-color: var(--pace-sky);
+  background: #dff4fc;
+}
+
+.move-option:disabled {
+  opacity: 0.65;
+}
+
+.pace-button:disabled {
+  opacity: 0.55;
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #ffe4e6;
+  color: var(--pace-danger);
+  font-size: 1.2rem;
+}
+
+.confirm-copy {
+  text-align: center;
 }
 
 p {

@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { PaceDialogs } from '../dialogs/pace-dialogs';
-import { categories, projects } from '../pace-data';
+import { categories, categoryIcon, projects } from '../pace-data';
 import { PaceNavComponent } from '../pace-nav.component';
 
 @Component({
@@ -13,8 +13,9 @@ import { PaceNavComponent } from '../pace-nav.component';
 })
 export class CategoriesPage {
   readonly dialogs = inject(PaceDialogs);
-  readonly groups = categories.map(category => ({
-    category,
-    projects: projects.filter(project => project.category === category.name),
-  }));
+  readonly categoryIcon = categoryIcon;
+  readonly groups = categories.map(category => {
+    const assigned = projects.filter(project => project.category === category.name);
+    return { category, projects: assigned, taskCount: assigned.reduce((count, project) => count + project.tasks.length, 0) };
+  });
 }

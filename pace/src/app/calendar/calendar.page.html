@@ -1,16 +1,23 @@
 <ion-content class="pace-page">
   <header class="pace-header">
-    <h1>Calendário</h1>
+    <div class="pace-topbar">
+      <div>
+        <p>Calendário</p>
+        <h1 class="pace-capitalize">{{ monthLabel() }}</h1>
+      </div>
+      <div class="calendar-arrows">
+        <button type="button" class="pace-icon-button" aria-label="Mês anterior" (click)="changeMonth(-1)">
+          <ion-icon src="svg/chevron-back-outline.svg" aria-hidden="true"></ion-icon>
+        </button>
+        <button type="button" class="pace-icon-button" aria-label="Mês seguinte" (click)="changeMonth(1)">
+          <ion-icon src="svg/chevron-forward-outline.svg" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main class="pace-main">
-    <app-pace-nav />
     <section class="pace-card calendar pace-spaced" aria-label="Calendário mensal">
-      <div class="calendar-heading">
-        <button type="button" class="pace-button secondary" aria-label="Mês anterior" (click)="changeMonth(-1)">‹</button>
-        <h2>{{ monthLabel() }}</h2>
-        <button type="button" class="pace-button secondary" aria-label="Mês seguinte" (click)="changeMonth(1)">›</button>
-      </div>
       <div class="calendar-grid">
         @for (weekday of weekdays; track weekday) {
           <span class="pace-label">{{ weekday }}</span>
@@ -32,13 +39,20 @@
       </div>
     </section>
 
-    <h2>Tarefas de {{ selectedLabel() }}</h2>
+    <div class="pace-section-title">
+      <h2 class="pace-capitalize">{{ selectedLabel() }}</h2>
+      <span class="pace-label">{{ selectedTasks().length }} {{ selectedTasks().length === 1 ? 'tarefa' : 'tarefas' }}</span>
+    </div>
     <ul class="pace-list">
       @for (item of selectedTasks(); track item.task.id) {
         <li>
-          <button type="button" class="pace-card pace-card-button" (click)="dialogs.open({ kind: 'date', task: item.task, project: item.project })">
-            <strong>{{ item.task.title }}</strong>
-            <span class="pace-label">{{ item.project.name }} · Alterar data</span>
+          <button type="button" class="pace-card pace-card-button pace-task-card" (click)="dialogs.open({ kind: 'date', task: item.task, project: item.project })">
+            <span class="pace-tile"><ion-icon src="svg/checkmark-outline.svg" aria-hidden="true"></ion-icon></span>
+            <span class="pace-row-text">
+              <strong>{{ item.task.title }}</strong>
+              <span class="pace-label">{{ item.project.name }} · {{ item.project.category }}</span>
+            </span>
+            <ion-icon class="pace-row-action" src="svg/create-outline.svg" aria-hidden="true"></ion-icon>
           </button>
         </li>
       } @empty {
@@ -47,3 +61,7 @@
     </ul>
   </main>
 </ion-content>
+
+<ion-footer>
+  <app-pace-nav />
+</ion-footer>
